@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Admin dashboard{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><p class="eyebrow">OPERATIONS</p><h1>Admin dashboard</h1><p class="muted">Review requests, assign collections and track recycling progress.</p></div>
+  <span class="admin-label">ADMIN ACCESS</span>
+</div>
+<section class="stat-grid workflow-stat-grid" aria-label="Request statistics">
+  <article class="stat-card"><span>Total requests</span><strong>{{ stats.total }}</strong><small>All submitted collections</small></article>
+  <article class="stat-card"><span>Pending requests</span><strong>{{ stats.pending }}</strong><small>Awaiting an approval decision</small></article>
+  <article class="stat-card"><span>Accepted requests</span><strong>{{ stats.accepted }}</strong><small>Ready for team assignment</small></article>
+  <article class="stat-card"><span>Rejected requests</span><strong>{{ stats.rejected }}</strong><small>Declined collection requests</small></article>
+  <article class="stat-card"><span>Recycling completed</span><strong>{{ stats.completed }}</strong><small>Finished collections</small></article>
+</section>
+<section class="section-heading admin-queue-heading">
+  <div><p class="eyebrow">COLLECTION QUEUE</p><h2>All requests</h2></div>
+  <form class="queue-filter" method="get">
+    <label for="request-status-filter">Filter by status</label>
+    <select class="input" id="request-status-filter" name="status" onchange="this.form.submit()">
+      <option value="">All statuses</option>
+      {% for value, label in status_labels.items() %}
+        <option value="{{ value }}" {% if selected_status == value %}selected{% endif %}>{% if value == 'submitted' %}Pending / Submitted{% else %}{{ label }}{% endif %}</option>
+      {% endfor %}
+    </select>
+    <noscript><button class="button button-outline button-small" type="submit">Apply</button></noscript>
+  </form>
+</section>
+<p class="queue-count muted">{{ requests|length }} requests shown</p>
+{% if requests %}
+  <div class="admin-list">
+  {% for item in requests %}
+    <article class="admin-request">
+      <div class="admin-request-heading">
+        <div class="request-icon">♻</div>
+        <div class="request-main">
+          <strong>{{ category_labels.get(item.category, item.category|title) }} <span class="muted">· {{ item.request_code }}</span></strong>
+          <span>{{ item.user.name }} · {{ item.user.email }}</span>
+        </div>
+        <span class="status status-{{ item.status }}">{{ status_labels[item.status] }}</span>
+      </div>
+      <div class="admin-details">
+        <span><strong>{{ item.quantity_kg }} kg</strong> estimated</span>
+        <span>{{ item.pickup_address }}</span>
+        <span>Submitted {{ item.created_at.strftime('%b %d, %Y') }}</span>
+        {% if item.assigned_collector %}<span>Assigned to <strong>{{ item.assigned_collector.name }}</strong></span>{% endif %}
+      </div>
+      {% if item.notes %}<p class="request-notes">{{ item.notes }}</p>{% endif %}
+
+      {% if item.status == 'submitted' %}
+        <form class="decision-form" method="post" action="{{ url_for('admin.decide_request', request_id=item.id) }}">
+          {{ decision_forms[item.id].hidden_tag() }}
+          <button class="button button-primary button-small" type="submit" name="decision" value="accepted">Accept request</button>
+          <button class="button button-danger button-small" type="submit" name="decision" value="rejected">Reject request</button>
+        </form>
+      {% elif item.status == 'accepted' %}
+        {% if collectors %}
+          <form class="status-form assignment-form" method="post" action="{{ url_for('admin.assign_request', request_id=item.id) }}">
+            {{ assignment_forms[item.id].hidden_tag() }}
+            {{ assignment_forms[item.id].collector_id.label }}
+            {{ assignment_forms[item.id].collector_id(id='collector-' ~ item.id, class_='input status-select') }}
+            {{ assignment_forms[item.id].submit(class_='button button-primary button-small') }}
+          </form>
+        {% else %}
+          <p class="team-notice">Create a collection team account before assigning this request.</p>
+        {% endif %}
+      {% elif item.id in status_forms %}
+        <form class="status-form" method="post" action="{{ url_for('admin.update_status', request_id=item.id) }}">
+          {{ status_forms[item.id].hidden_tag() }}
+          {{ status_forms[item.id].status.label }}
+          {{ status_forms[item.id].status(id='status-' ~ item.id, class_='input status-select') }}
+          {{ status_forms[item.id].submit(class_='button button-primary button-small') }}
+        </form>
+      {% endif %}
+      {% include "status_timeline.html" %}
+    </article>
+  {% endfor %}
+  </div>
+{% else %}
+  <div class="empty-state"><span class="empty-icon">✓</span><h3>No matching requests</h3><p>Choose another status or wait for a new collection request.</p></div>
+{% endif %}
+{% endblock %}

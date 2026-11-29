@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Request history{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><p class="eyebrow">YOUR ACCOUNT</p><h1>Request history</h1><p class="muted">Track your collection from submission through recycling.</p></div>
+  <a class="button button-primary" href="{{ url_for('main.new_request') }}">＋ New collection</a>
+</div>
+{% if requests %}
+  <div class="request-list">
+  {% for item in requests %}
+    <article class="request-row tracked-row history-row">
+      <div class="request-summary">
+        <div class="request-icon">♻</div>
+        <div class="request-main"><strong>{{ category_labels.get(item.category, item.category|title) }}</strong><span>Request ID: {{ item.request_code }} · Submitted {{ item.created_at.strftime('%b %d, %Y') }}</span><small>{{ item.pickup_address }}</small></div>
+        <div class="request-quantity">{{ item.quantity_kg }} kg</div>
+        <span class="status status-{{ item.status }}">{{ status_labels[item.status] }}</span>
+      </div>
+      <div class="request-tracking">
+        <p class="assigned-member">{% if item.assigned_collector %}Collection team: <strong>{{ item.assigned_collector.name }}</strong>{% else %}Collection team member not assigned yet{% endif %}</p>
+        {% include "status_timeline.html" %}
+      </div>
+    </article>
+  {% endfor %}
+  </div>
+{% else %}
+  <div class="empty-state"><span class="empty-icon">♻</span><h3>Your history is empty</h3><p>Once submitted, your collection requests and their statuses will show here.</p><a class="button button-primary" href="{{ url_for('main.new_request') }}">Create a request</a></div>
+{% endif %}
+{% endblock %}

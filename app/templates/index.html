@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+{% block title %}E-Waste Reborn — Give Technology a Second Life{% endblock %}
+{% block body_class %}homepage{% endblock %}
+{% block shell_class %}home-shell{% endblock %}
+{% block footer_class %}home-footer{% endblock %}
+{% block footer_content %}
+  <a class="footer-brand" href="{{ url_for('main.index') }}">ReLoop<span>®</span></a>
+  <span>Good tech deserves another chapter.</span>
+  <a href="{{ url_for('auth.register') }}">Start a collection <span aria-hidden="true">↗</span></a>
+{% endblock %}
+{% block content %}
+<div class="reborn-home">
+  <section class="reborn-hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="hero-eyebrow"><span class="live-dot"></span> A circular future starts here <span class="eyebrow-line"></span> 01 / 04</p>
+      <h1 id="hero-title">Your Old Tech.<br><span>A New</span><br><span class="title-highlight">Beginning.</span></h1>
+      <p class="hero-description">The drawer full of forgotten devices? It’s not the end of their story. Give your electronics a responsible next step — and follow the journey from pickup to recycling.</p>
+      <div class="hero-actions">
+        <a class="action-primary" href="{{ url_for('auth.register') }}">Recycle now <span aria-hidden="true">↗</span></a>
+        <a class="action-explore" href="#accepted"><span class="play-icon" aria-hidden="true">↓</span> Explore what’s possible</a>
+      </div>
+      <div class="hero-footnote"><span class="footnote-mark" aria-hidden="true">✳</span> Better for your space. A more thoughtful choice for our planet.</div>
+    </div>
+
+    <div class="hero-visual" aria-label="A visual of old electronics becoming new resources">
+      <div class="visual-grid"></div>
+      <div class="visual-index"><span>RE:SOURCE</span><span>NO. 001 — 2026</span></div>
+      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+      <div class="orbit-path"><span class="orbit-node"></span></div>
+      <div class="eco-core">
+        <div class="core-halo"></div>
+        <svg class="core-art" viewBox="0 0 470 390" role="img" aria-labelledby="core-title core-desc">
+          <title id="core-title">Electronics transformed into a living resource</title>
+          <desc id="core-desc">A sculptural green circuit board, phone, and laptop arranged around a glowing recycling core.</desc>
+          <defs>
+            <linearGradient id="corePanel" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#b6ff6a"/><stop offset="1" stop-color="#39a77a"/>
+            </linearGradient>
+            <linearGradient id="screen" x1="0" y1="0" x2="0.9" y2="1">
+              <stop offset="0" stop-color="#173d35"/><stop offset="1" stop-color="#091c1a"/>
+            </linearGradient>
+            <linearGradient id="deviceEdge" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#d8e6d1"/><stop offset="1" stop-color="#758b78"/>
+            </linearGradient>
+            <filter id="coreShadow" x="-35%" y="-35%" width="170%" height="180%">
+              <feDropShadow dx="0" dy="20" stdDeviation="17" flood-color="#000" flood-opacity=".45"/>
+            </filter>
+            <filter id="coreGlow" x="-100%" y="-100%" width="300%" height="300%">
+              <feGaussianBlur stdDeviation="11"/>
+            </filter>
+          </defs>
+          <ellipse cx="237" cy="320" rx="157" ry="25" fill="#020a09" opacity=".58"/>
+          <ellipse cx="237" cy="290" rx="133" ry="58" fill="#7ef36a" opacity=".14" filter="url(#coreGlow)"/>
+          <g class="art-circuit">
+            <path d="M66 190h61l24-24h52m-137 48h45l17 17h45m235-55h-50l-25-25h-49m124 73h-49l-17 17h-55" fill="none" stroke="#5dd38c" stroke-width="2" opacity=".65"/>
+            <path d="M107 125v31l17 17m247 56v-26l-18-18M154 278h41m90-155h35" fill="none" stroke="#b6ff6a" stroke-width="1.5" opacity=".48"/>
+            <circle cx="66" cy="190" r="3" fill="#b6ff6a"/><circle cx="346" cy="141" r="3" fill="#b6ff6a"/>
+            <circle cx="407" cy="231" r="3" fill="#b6ff6a"/><circle cx="154" cy="278" r="3" fill="#b6ff6a"/>
+          </g>
+          <g class="art-laptop" filter="url(#coreShadow)">
+            <path d="M117 102q0-9 10-9h184q10 0 10 9v133H117V102Z" fill="url(#deviceEdge)"/>
+            <path d="M126 104h186v119H126z" fill="url(#screen)"/>
+            <path d="M152 183c0-17 13-30 30-30 11 0 20 5 26 14 5-9 15-14 26-14 17 0 30 13 30 30 0 27-56 55-56 55s-56-28-56-55Z" fill="#adff78" opacity=".9"/>
+            <path d="M95 237h248l-19 18H113l-18-18Z" fill="#9cac9d"/>
+            <path d="M194 239h51l-5 5h-42l-4-5Z" fill="#607767"/>
+          </g>
+          <g class="art-phone" filter="url(#coreShadow)" transform="rotate(10 338 232)">
+            <rect x="305" y="146" width="71" height="130" rx="13" fill="#d2dfd0"/>
+            <rect x="310" y="152" width="61" height="117" rx="9" fill="#112d27"/>
+            <rect x="329" y="157" width="23" height="3" rx="1.5" fill="#668075"/>
+            <path d="M321 206c0-9 7-16 16-16 6 0 10 3 13 8 3-5 8-8 13-8 9 0 16 7 16 16 0 15-29 30-29 30s-29-15-29-30Z" fill="#79de77"/>
+          </g>
+          <g class="art-chip" filter="url(#coreShadow)" transform="rotate(-13 126 259)">
+            <rect x="78" y="236" width="91" height="68" rx="8" fill="#c69a5e"/>
+            <rect x="89" y="245" width="68" height="50" rx="4" fill="url(#corePanel)"/>
+            <path d="M101 254h17v12h17v15h-17v-6h-17z" fill="#153d32"/>
+            <path d="M78 247H70m8 14H68m10 14h-8m99-28h8m-8 14h9m-9 14h8" stroke="#dfbd79" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <g class="art-spark" fill="#c5ff78">
+            <path d="m371 83 4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/>
+            <circle cx="92" cy="89" r="3"/><circle cx="389" cy="300" r="2.5"/><circle cx="184" cy="72" r="2"/>
+          </g>
+          <g class="art-arrow" fill="none" stroke="#b6ff6a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M175 69a116 116 0 0 1 144 15"/><path d="m310 70 11 15-18 1"/>
+          </g>
+        </svg>
+      </div>
+      <div class="visual-tag tag-top"><span class="tag-symbol">↗</span><span><b>Nothing wasted</b><small>Everything in motion</small></span></div>
+      <div class="visual-tag tag-bottom"><span class="tag-symbol tag-symbol-lime">✳</span><span><b>Keep the good stuff going</b><small>Collection → recovery → reuse</small></span></div>
+      <span class="visual-coordinate">35° 41' N&nbsp; / &nbsp;139° 41' E</span>
+    </div>
+    <a class="scroll-cue" href="#accepted"><span></span> Scroll to explore</a>
+  </section>
+
+  <section class="accepted-section" id="accepted" aria-labelledby="accepted-title">
+    <div class="section-topline"><span>01 — ACCEPTED ELECTRONICS</span><span>THE NEXT CHAPTER STARTS WITH ANY DEVICE</span></div>
+    <div class="accepted-heading">
+      <h2 id="accepted-title">Ready for a<br><em>second life?</em></h2>
+      <p>From the smallest charger to the oldest laptop — tell us what you have, and we’ll help it find a responsible route.</p>
+    </div>
+    <div class="accepted-grid">
+      <a class="accepted-item accepted-feature" href="{{ url_for('auth.register') }}">
+        <span class="accepted-icon icon-laptop" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="6" y="5" width="20" height="16" rx="2"/><path d="M3 25h26l-3 3H6zM11 24h10"/></svg></span>
+        <span class="accepted-title">Computers &amp; laptops</span><span class="accepted-arrow" aria-hidden="true">↗</span>
+        <small>Desktops, laptops and gear</small>
+      </a>
+      <a class="accepted-item" href="{{ url_for('auth.register') }}">
+        <span class="accepted-icon icon-phone" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="10" y="3" width="12" height="26" rx="3"/><path d="M14 6h4m-2 19h.01"/></svg></span>
+        <span class="accepted-title">Phones &amp; tablets</span><span class="accepted-arrow" aria-hidden="true">↗</span>
+        <small>Personal devices, any age</small>
+      </a>
+      <a class="accepted-item" href="{{ url_for('auth.register') }}">
+        <span class="accepted-icon icon-home" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="8" y="4" width="16" height="24" rx="3"/><path d="M8 11h16m-11-4h.01M12 16h8v7h-8z"/></svg></span>
+        <span class="accepted-title">Home appliances</span><span class="accepted-arrow" aria-hidden="true">↗</span>
+        <small>Small household electronics</small>
+      </a>
+      <a class="accepted-item" href="{{ url_for('auth.register') }}">
+        <span class="accepted-icon icon-power" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="8" y="7" width="16" height="22" rx="3"/><path d="M12 3v6m8-6v6m-4 7v7m-4-4h8"/></svg></span>
+        <span class="accepted-title">Batteries &amp; chargers</span><span class="accepted-arrow" aria-hidden="true">↗</span>
+        <small>Portable power and cables</small>
+      </a>
+      <a class="accepted-item" href="{{ url_for('auth.register') }}">
+        <span class="accepted-icon icon-display" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="4" y="5" width="24" height="18" rx="2"/><path d="M12 28h8m-4-5v5"/></svg></span>
+        <span class="accepted-title">Displays &amp; TVs</span><span class="accepted-arrow" aria-hidden="true">↗</span>
+        <small>Screens, monitors, televisions</small>
+      </a>
+      <a class="accepted-item accepted-other" href="{{ url_for('auth.register') }}">
+        <span class="accepted-icon icon-other" aria-hidden="true">✳</span>
+        <span class="accepted-title">Something else?</span><span class="accepted-arrow" aria-hidden="true">↗</span>
+        <small>Choose “Other” and tell us more</small>
+      </a>
+    </div>
+    <a class="section-link" href="{{ url_for('auth.register') }}">Have something to recycle? <span>Start a request <b aria-hidden="true">↗</b></span></a>
+  </section>
+
+  <section class="journey-section" id="journey" aria-labelledby="journey-title">
+    <div class="journey-heading">
+      <div><p class="section-label">02 — THE RELOOP JOURNEY</p><h2 id="journey-title">Out of the drawer.<br><em>Into the loop.</em></h2></div>
+      <p>A clear path from your first click to the next chapter for your old tech. Your request status stays with you all the way.</p>
+    </div>
+    <div class="journey-track">
+      <div class="journey-line" aria-hidden="true"><span></span></div>
+      <article class="journey-step reveal">
+        <div class="step-marker"><span>01</span><i aria-hidden="true">↗</i></div>
+        <p class="step-overline">YOU BEGIN</p><h3>Tell us what’s ready</h3><p>Choose a category, estimate the weight and share pickup details in a few simple steps.</p>
+      </article>
+      <article class="journey-step reveal">
+        <div class="step-marker"><span>02</span><i aria-hidden="true">⌁</i></div>
+        <p class="step-overline">WE CONNECT</p><h3>Your pickup, arranged</h3><p>Your request is reviewed, then its status updates as it moves through collection.</p>
+      </article>
+      <article class="journey-step reveal">
+        <div class="step-marker"><span>03</span><i aria-hidden="true">✳</i></div>
+        <p class="step-overline">IT GOES AROUND</p><h3>Resources get another turn</h3><p>Follow your request through recycling and completion — every step visible in your account.</p>
+      </article>
+    </div>
+    <a class="journey-cta" href="{{ url_for('auth.register') }}">Start your first request <span aria-hidden="true">↗</span></a>
+  </section>
+
+  <section class="impact-section" id="impact" aria-labelledby="impact-title">
+    <div class="impact-orbit-bg" aria-hidden="true"><span></span><i></i></div>
+    <div class="impact-heading">
+      <p class="section-label">03 — THE RELOOP RECORD</p>
+      <h2 id="impact-title">Real requests.<br><em>Real momentum.</em></h2>
+      <p>Numbers pulled live from collection records. Weight shown is from requests marked collected, sent for recycling or recycling completed — not a claim of verified recovery.</p>
+    </div>
+    <div class="impact-metrics" aria-live="polite">
+      <div class="impact-metric">
+        <span class="metric-index">01 / REQUESTS</span>
+        <strong>{{ impact.request_count }}</strong>
+        <span class="metric-label">collection requests submitted</span>
+        <span class="metric-rule"></span>
+      </div>
+      <div class="impact-metric metric-primary">
+        <span class="metric-index">02 / IN THE LOOP</span>
+        <strong>{{ impact.recovery_weight }}<small> kg</small></strong>
+        <span class="metric-label">requested weight marked collected, sent for recycling or complete</span>
+        <span class="metric-rule"></span>
+      </div>
+      <div class="impact-metric">
+        <span class="metric-index">03 / COMPLETED</span>
+        <strong>{{ impact.completed_count }}</strong>
+        <span class="metric-label">requests marked recycling completed by the team</span>
+        <span class="metric-rule"></span>
+      </div>
+    </div>
+    <p class="impact-footnote"><span aria-hidden="true">↗</span> The ReLoop record updates as collection requests progress.</p>
+  </section>
+
+  <section class="last-call" aria-labelledby="last-call-title">
+    <div class="last-call-orbit" aria-hidden="true">R</div>
+    <div class="last-call-copy">
+      <p class="section-label">04 — YOUR MOVE</p>
+      <h2 id="last-call-title">The next life<br>starts <em>with you.</em></h2>
+      <p>Make a little room. Give your old tech a better next chapter.</p>
+    </div>
+    <div class="last-call-actions">
+      <a class="action-primary" href="{{ url_for('auth.register') }}">Request a pickup <span aria-hidden="true">↗</span></a>
+      <a class="action-explore" href="{{ url_for('auth.login') }}">Already with us? Sign in <span aria-hidden="true">→</span></a>
+    </div>
+    <span class="last-call-serial">RELOOP — KEEP THE GOOD STUFF GOING</span>
+  </section>
+</div>
+{% endblock %}

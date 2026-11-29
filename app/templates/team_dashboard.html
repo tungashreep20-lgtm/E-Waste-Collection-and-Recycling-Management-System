@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Collection team dashboard{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><p class="eyebrow">COLLECTION TEAM</p><h1>Hello, {{ current_user.name.split(' ')[0] }}.</h1><p class="muted">View and update the pickups assigned to you.</p></div>
+  <span class="admin-label">TEAM MEMBER</span>
+</div>
+<section class="stat-grid workflow-stat-grid team-stats" aria-label="Collection statistics">
+  <article class="stat-card"><span>Active assigned pickups</span><strong>{{ stats.assigned }}</strong><small>Requests assigned to you</small></article>
+  <article class="stat-card"><span>Recycling completed</span><strong>{{ stats.completed }}</strong><small>Your completed collections</small></article>
+</section>
+<section class="section-heading"><div><p class="eyebrow">MY ASSIGNMENTS</p><h2>Collection requests</h2></div><span class="muted">{{ requests|length }} assigned</span></section>
+{% if requests %}
+  <div class="admin-list team-list">
+  {% for item in requests %}
+    <article class="admin-request">
+      <div class="admin-request-heading">
+        <div class="request-icon">♻</div>
+        <div class="request-main">
+          <strong>{{ item.request_code }} · {{ category_labels.get(item.category, item.category|title) }}</strong>
+          <span>{{ item.user.name }} · {{ item.user.email }}</span>
+        </div>
+        <span class="status status-{{ item.status }}">{{ status_labels[item.status] }}</span>
+      </div>
+      <div class="admin-details">
+        <span><strong>{{ item.quantity_kg }} kg</strong> estimated</span>
+        <span>{{ item.pickup_address }}</span>
+        <span>Submitted {{ item.created_at.strftime('%b %d, %Y') }}</span>
+      </div>
+      {% if item.id in status_forms %}
+        <form class="status-form" method="post" action="{{ url_for('team.update_status', request_id=item.id) }}">
+          {{ status_forms[item.id].hidden_tag() }}
+          {{ status_forms[item.id].status.label }}
+          {{ status_forms[item.id].status(id='team-status-' ~ item.id, class_='input status-select') }}
+          {{ status_forms[item.id].submit(class_='button button-primary button-small') }}
+        </form>
+      {% endif %}
+    </article>
+  {% endfor %}
+  </div>
+{% else %}
+  <div class="empty-state"><span class="empty-icon">✓</span><h3>No assigned pickups</h3><p>Requests assigned to you by an administrator will appear here.</p></div>
+{% endif %}
+{% endblock %}

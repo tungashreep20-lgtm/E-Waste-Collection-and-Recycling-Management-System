@@ -1,0 +1,10 @@
+{% extends "auth_form.html" %}
+{% block title %}Sign in{% endblock %}
+{% set heading = "Welcome back." %}
+{% set description = "Pick up where you left off and see what is happening with your collection." %}
+{% set form_title = "Sign in to ReLoop" %}
+{% set switch_text = "New to ReLoop?" %}
+{% set switch_link = "Create an account" %}
+{% set switch_url = url_for('auth.register') %}
+{% set reset_url = url_for('auth.forgot_password') %}
+{% set form = form %}

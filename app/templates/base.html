@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Manage responsible electronic waste collection and recycling.">
+  <title>{% block title %}ReLoop{% endblock %} · E-waste Management</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('main.index') }}" aria-label="ReLoop home"><span class="brand-mark" aria-hidden="true">↻</span><span class="brand-name">ReLoop<span> / E-WASTE REBORN</span></span></a>
+    <nav aria-label="Main navigation">
+      {% if request.endpoint == 'main.index' %}
+        <a class="home-nav-link" href="#accepted">What we take</a>
+        <a class="home-nav-link" href="#journey">The journey</a>
+        <a class="home-nav-link" href="#impact">Our impact</a>
+        <a class="home-signin" href="{{ url_for('auth.login') }}">Sign in</a>
+        <a class="nav-cta" href="{{ url_for('auth.register') }}">Create account <span aria-hidden="true">↗</span></a>
+      {% elif current_user.is_authenticated %}
+        {% if current_user.is_admin %}
+          <a href="{{ url_for('admin.dashboard') }}">Admin dashboard</a>
+        {% elif current_user.is_collector %}
+          <a href="{{ url_for('team.dashboard') }}">Collection dashboard</a>
+        {% else %}
+          <a href="{{ url_for('main.dashboard') }}">Dashboard</a>
+          <a href="{{ url_for('main.history') }}">My requests</a>
+          <a class="nav-cta" href="{{ url_for('main.new_request') }}">Schedule pickup</a>
+        {% endif %}
+        <form class="nav-form" method="post" action="{{ url_for('auth.logout') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="nav-link" type="submit">Sign out</button>
+        </form>
+      {% else %}
+        <a href="{{ url_for('auth.login') }}">Sign in</a>
+        <a class="nav-cta" href="{{ url_for('auth.register') }}">Create account</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main class="page-shell {% block shell_class %}{% endblock %}">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <section class="flash-stack" aria-live="polite">
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </section>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer {% block footer_class %}{% endblock %}">
+    {% block footer_content %}
+      <span>Small actions, cleaner circuits.</span>
+      <span>Recycle electronics responsibly.</span>
+    {% endblock %}
+  </footer>
+</body>
+</html>

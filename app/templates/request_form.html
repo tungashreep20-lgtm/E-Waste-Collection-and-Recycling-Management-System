@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Schedule a pickup{% endblock %}
+{% block content %}
+<div class="page-heading narrow-heading">
+  <div><p class="eyebrow">COLLECTION REQUEST</p><h1>Schedule a pickup</h1><p class="muted">Tell us a little about the electronics you want to recycle.</p></div>
+</div>
+<section class="form-card request-card">
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    <div class="form-grid">
+      {% for field in [form.category, form.quantity_kg, form.pickup_address, form.notes] %}
+        <div class="field {% if field.name in ['pickup_address', 'notes'] %}field-wide{% endif %}">
+          {{ field.label }}
+          {{ field(class_='input' + (' input-error' if field.errors else '')) }}
+          {% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+        </div>
+      {% endfor %}
+    </div>
+    <p class="privacy-note">Your address is only used to coordinate this collection.</p>
+    <div class="form-actions"><a class="button button-quiet" href="{{ url_for('main.dashboard') }}">Cancel</a>{{ form.submit(class_='button button-primary') }}</div>
+  </form>
+</section>
+{% endblock %}

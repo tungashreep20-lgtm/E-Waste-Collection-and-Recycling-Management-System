@@ -1,0 +1,9 @@
+{% extends "auth_form.html" %}
+{% block title %}Create account{% endblock %}
+{% set heading = "Start with a small step." %}
+{% set description = "Create an account to arrange pickups and track your electronics through recycling." %}
+{% set form_title = "Create your account" %}
+{% set switch_text = "Already registered?" %}
+{% set switch_link = "Sign in" %}
+{% set switch_url = url_for('auth.login') %}
+{% set form = form %}

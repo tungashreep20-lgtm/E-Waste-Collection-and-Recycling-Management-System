@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="form-layout">
+  <div class="form-aside">
+    <p class="eyebrow">Responsible recycling starts here</p>
+    <h1>{{ heading }}</h1>
+    <p>{{ description }}</p>
+    <div class="aside-note"><span>♻</span><span>Secure account access keeps your collection history private.</span></div>
+  </div>
+  <div class="form-card">
+    <h2>{{ form_title }}</h2>
+    <form method="post" novalidate>
+      {{ form.hidden_tag() }}
+      {% for field in form if field.name not in ['csrf_token', 'submit'] %}
+        <div class="field">
+          {{ field.label }}
+          {{ field(class_='input' + (' input-error' if field.errors else '')) }}
+          {% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+        </div>
+      {% endfor %}
+      {{ form.submit(class_='button button-primary button-full') }}
+    </form>
+    {% if reset_url %}
+      <p class="form-switch"><a href="{{ reset_url }}">Forgot your password?</a></p>
+    {% endif %}
+    <p class="form-switch">{{ switch_text }} <a href="{{ switch_url }}">{{ switch_link }}</a></p>
+  </div>
+</section>
+{% endblock %}

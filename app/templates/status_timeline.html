@@ -1,0 +1,15 @@
+{% if item.status_history %}
+  <ol class="status-timeline" aria-label="Status history for {{ item.request_code }}">
+    {% for update in item.status_history %}
+      <li class="{% if update.status == 'rejected' %}is-rejected{% endif %}">
+        <span class="timeline-marker" aria-hidden="true"></span>
+        <div>
+          <strong>{{ status_labels.get(update.status, update.status|title) }}</strong>
+          <time datetime="{{ update.changed_at.isoformat() }}">{{ update.changed_at.strftime('%b %d, %Y · %I:%M %p') }}</time>
+          {% if update.changed_by %}<small>Updated by {{ update.changed_by.name }}</small>{% endif %}
+          {% if update.note %}<small>{{ update.note }}</small>{% endif %}
+        </div>
+      </li>
+    {% endfor %}
+  </ol>
+{% endif %}

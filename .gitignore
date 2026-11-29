@@ -1,0 +1,12 @@
+.env
+database/.provision-local.sql
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.idea/
+.vscode/
+*.log
